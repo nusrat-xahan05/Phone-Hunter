@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Hunter</title>
+
+  <!-- Tailwind & DaisyUI -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.11/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <!-- ===========================================
+              SPINNER STYLE & ANIMATION
+  ============================================= -->
+  <style>
+    #spinner {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(0, 0, 0, 0.1);
+      border-top: 4px solid #000;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===========================================
+                        MAIN BODY
+  ============================================= -->
+  <div class="w-full max-w-lg mx-auto my-14">
+    <div class="flex items-center">
+      <input id="search-box" type="text" placeholder="Search..."
+        class="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      <button onclick="handleSearchBox()" type="submit"
+        class="px-4 py-2 bg-blue-500 text-white font-semibold rounded-r-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">Search</button>
+    </div>
+  </div>
+
+  
+  <div class="phones-container flex flex-col justify-center items-center">
+    <!-- ------- LOADING SPINNER ------- -->
+    <div id="spinner"></div>
+
+    <!-- ------- PHONES CONTAINER ------- -->
+    <div id="phones-container" class="flex justify-center items-center flex-wrap"></div>
+    <div id="empty-div" class="hidden flex justify-center items-center text-xl font-semibold text-red-600">No Items Found</div>
+  </div> 
+
+  <div id="show-all-btn" class="text-center">
+    <button onclick="handleShowAll()" class="btn btn-primary mt-7 px-6 text-lg font-semibold">Show All</button>
+  </div>
+
+  <!-- ------- DISPLAY DETAILS MODAL ------- -->
+  <!-- Open the modal using ID.showModal() method -->
+  <div id="modal-container">
+
+  </div>
+
+
+  <!-- ===========================================
+                        FOOTER
+    ============================================= -->
+  <!-- footer  -->
+  <div class="mt-12">
+    <footer class="bg-gray-50 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+          <div>
+            <h2 class="text-2xl font-bold">Hot Gadgets</h2>
+            <p class="text-gray-500 mt-1">You can definitely work.</p>
+          </div>
+          <div class="flex space-x-4 mt-4 md:mt-0">
+            <a href="#" class="text-gray-500 hover:text-blue-500">
+              <i class="fab fa-facebook"></i>
+              <!-- Replace with icon -->
+            </a>
+            <a href="#" class="text-gray-500 hover:text-blue-500">
+              <i class="fab fa-twitter"></i>
+              <!-- Replace with icon -->
+            </a>
+            <a href="#" class="text-gray-500 hover:text-pink-500">
+              <i class="fab fa-instagram"></i>
+              <!-- Replace with icon -->
+            </a>
+          </div>
+          <div class="mt-4 md:mt-0">
+            <a href="#" class="bg-blue-500 text-white px-5 py-2 rounded-lg font-semibold hover:bg-blue-600">
+              Join Premium
+            </a>
+          </div>
+        </div>
+        <div class="border-t border-gray-200 pt-8">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-gray-600">
+            <div>
+              <h3 class="text-sm font-semibold uppercase mb-4">Product</h3>
+              <ul>
+                <li><a href="#" class="hover:underline">Browse jobs</a></li>
+                <li><a href="#" class="hover:underline">Remote jobs</a></li>
+                <li><a href="#" class="hover:underline">Startup jobs</a></li>
+                <li><a href="#" class="hover:underline">Company jobs</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold uppercase mb-4">Popular</h3>
+              <ul>
+                <li><a href="#" class="hover:underline">UI/UX Design</a></li>
+                <li><a href="#" class="hover:underline">Product Design</a></li>
+                <li><a href="#" class="hover:underline">Back-End Developer</a></li>
+                <li><a href="#" class="hover:underline">Front-End Developer</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold uppercase mb-4">Resource</h3>
+              <ul>
+                <li><a href="#" class="hover:underline">FAQ</a></li>
+                <li><a href="#" class="hover:underline">Support</a></li>
+                <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+                <li><a href="#" class="hover:underline">Terms of Service</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold uppercase mb-4">Company</h3>
+              <ul>
+                <li><a href="#" class="hover:underline">About Us</a></li>
+                <li><a href="#" class="hover:underline">Contact Us</a></li>
+                <li><a href="#" class="hover:underline">Career Tips</a></li>
+                <li><a href="#" class="hover:underline">Careers</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===========================================
+                      JS LINK UP
+    ============================================= -->
+  <script src="./index.js"></script>
+</body>
+
+</html>
